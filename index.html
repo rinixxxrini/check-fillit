@@ -85,7 +85,7 @@ input[type=checkbox]{accent-color:var(--accent-d);width:16px;height:16px}
 .lab{position:absolute;text-align:center;font-size:13px;color:#3d424e;line-height:1.25;pointer-events:none}
 .lab b{white-space:nowrap;display:block;font-size:14px;font-weight:600;color:#2b2f38;font-variant-numeric:tabular-nums}
 .lab span{font-size:12px;opacity:.85;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lab b small{font-size:12px;font-weight:400;opacity:.85}
+.lab b small{display:block;font-size:12px;font-weight:700}
 /* 주문 수량 − [n] + (미리보기 라벨 아래 · 묶음 상자) */
 .qc{display:inline-flex;align-items:stretch;height:28px;margin-top:6px;pointer-events:auto;background:#fff;border:1px solid #a9bccc;border-radius:8px;overflow:hidden;vertical-align:top}
 .qc button{width:28px;border:0;padding:0;background:var(--accent);color:var(--txt);font:inherit;font-size:17px;line-height:1;cursor:pointer;touch-action:manipulation}
@@ -212,7 +212,7 @@ h2{font-size:14px;margin:22px 0 10px;display:flex;align-items:center;gap:10px;ju
 <div class="layout">
 <main class="mainc">
 <h1>아크릴 스탠드 · 코롯토 실물 비율 미리보기</h1>
-<p class="lead">이미지를 올리고 가로·세로(cm) 또는 가세 합(mm)을 입력하면, 나란히 놓았을 때 실제 비율을 바로 볼 수 있어요.</p>
+<p class="lead">이미지를 올리고 가로·세로(mm) 또는 가세 합(mm)을 입력하면, 나란히 놓았을 때 실제 비율을 바로 볼 수 있어요.</p>
 
 <div class="tabs" id="tabSeg">
   <button data-t="stand">아크릴 스탠드 <span class="cnt" data-cnt="stand"></span></button>
@@ -266,7 +266,7 @@ h2{font-size:14px;margin:22px 0 10px;display:flex;align-items:center;gap:10px;ju
 </main>
 <aside class="side" id="side">
 <h2 class="sidehd">
-  <span id="listTitle">굿즈 목록 (cm)</span>
+  <span id="listTitle">굿즈 목록 (mm)</span>
   <span class="sideadd">
     <button class="btn" id="btnAdd">+ 사이즈 추가</button>
     <button class="btn pri" id="btnImg">+ 이미지로 추가</button>
@@ -285,8 +285,8 @@ h2{font-size:14px;margin:22px 0 10px;display:flex;align-items:center;gap:10px;ju
 <div id="modal">
   <div class="dlg">
     <b style="font-size:15px">화면 보정 (실제 크기 맞추기)</b>
-    <p>신용카드(8.56 × 5.4cm)나 교통카드를 화면에 대 보고, 아래 카드 크기가 실제 카드와 똑같아지도록 슬라이더를 움직여 주세요. 보정하면 "실제 크기" 모드에서 진짜 크기로 보여요.</p>
-    <div class="cardbox"><div class="cc" id="cc">8.56 × 5.4cm</div></div>
+    <p>신용카드(85.6 × 54mm)나 교통카드를 화면에 대 보고, 아래 카드 크기가 실제 카드와 똑같아지도록 슬라이더를 움직여 주세요. 보정하면 "실제 크기" 모드에서 진짜 크기로 보여요.</p>
+    <div class="cardbox"><div class="cc" id="cc">85.6 × 54mm</div></div>
     <div style="display:flex;gap:10px;align-items:center">
       <input type="range" id="calRange" min="15" max="120" step="0.1" style="flex:1;width:auto">
       <span class="val" id="calVal" style="min-width:90px;text-align:right;color:var(--sub)"></span>
@@ -304,7 +304,7 @@ h2{font-size:14px;margin:22px 0 10px;display:flex;align-items:center;gap:10px;ju
   var KEY='acrylic-size-viewer-v2';
   var coarse=false; try{coarse=matchMedia('(pointer:coarse)').matches}catch(e){}
   var DEF_PX=coarse?63:37.8;
-  var BASE_H=1.0, OVER=0.35, PAD=1.5, TOP=1.0, LABEL_PX=150, RULER_PX=26;
+  var BASE_H=1.0, OVER=0.35, PAD=1.5, TOP=1.0, LABEL_PX=165, RULER_PX=26;
   var uid=1,imgSeq=0;
   /* 업체 옵션: [가로+세로] N mm 이하 구간과 단가(원) — 화면에서 수정 가능 */
   /* 아크릴 스탠드(접합/사각형) 단가: 60~280mm는 업체 표(260 5,600 / 280 6,200),
@@ -334,7 +334,7 @@ h2{font-size:14px;margin:22px 0 10px;display:flex;align-items:center;gap:10px;ju
   function wFromH(it,h){var a=AM(it);return Math.max(0.1,r1(Math.max(0.1,h-2*a)*it.nw/it.nh+2*a))}
 
   function r1(x){return Math.round(x*10)/10}
-  function fmt(x){return (Math.round(x*10)/10).toString()}
+  function fmt(x){return (Math.round(x*100)/10).toString()} /* 내부 값은 cm, 화면 표시는 mm (소수 첫째 자리까지) */
   function gsOf(it){return Math.round(it.w*10+it.h*10)} /* 가세 = 가로+세로 합 (mm) */
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function mk(o){
@@ -615,18 +615,18 @@ h2{font-size:14px;margin:22px 0 10px;display:flex;align-items:center;gap:10px;ju
     return it.acr?it.acr.url:null; /* 새로 만드는 동안은 이전 결과(없으면 원본 이미지) */
   }
 
-  /* 그림 아래 라벨 줄: 가로×세로 (여백 포함) / 디자인 / 가세 (주문 시 구간) / 개당 단가 / 주문 수량 */
+  /* 그림 아래 라벨 줄 (크기는 mm): 가로×세로 / (여백) / 디자인 / 가세 (주문 시 구간) / 개당 단가 / 주문 수량 */
   function gsLine(it){var t=tierOf(it);return '가세 '+gsOf(it)+(t?' (주문 시 '+t.mm+')':' (구간 초과)')}
   function desLine(it){return '디자인 '+fmt(AW(it)-2*M(it))+' × '+fmt(AH(it)-2*M(it))}
-  function szLine(it){return fmt(it.w)+' × '+fmt(it.h)}
-  function marLine(it){return '(여백 '+(Math.round(M(it)*100)/10)+'mm '+(E(it)>0?'별도':'포함')+')'}
+  function szLine(it){return fmt(it.w)+' × '+fmt(it.h)+'mm'}
+  function marLine(it){return '(여백 '+(Math.round(M(it)*100)/10)+'mm'+(E(it)>0?' 별도':'')+')'}
   function priceLine(it){var t=tierOf(it);return t&&t.p?'개당 '+won(t.p)+(t.est?' (추정)':''):''}
   var mctx=null;
   function labW(it){ /* 화면 라벨 글자 너비(px) */
     if(!mctx){mctx=document.createElement('canvas').getContext('2d')}
     var F=getComputedStyle(document.body).fontFamily;
-    mctx.font='600 14px '+F;var a=mctx.measureText(szLine(it)+' ').width;
-    mctx.font='12px '+F;a+=mctx.measureText(marLine(it)).width;var b=Math.max(mctx.measureText(gsLine(it)).width,mctx.measureText(desLine(it)).width,E(it)>0?mctx.measureText('아크릴 '+fmt(AW(it))+' × '+fmt(AH(it))+' (가세'+agsOf(it)+')').width:0);
+    mctx.font='600 14px '+F;var a=mctx.measureText(szLine(it)).width;
+    mctx.font='700 12px '+F;a=Math.max(a,mctx.measureText(marLine(it)).width);mctx.font='12px '+F;var b=Math.max(mctx.measureText(gsLine(it)).width,mctx.measureText(desLine(it)).width,E(it)>0?mctx.measureText('아크릴 '+fmt(AW(it))+' × '+fmt(AH(it))+' (가세'+agsOf(it)+')').width:0);
     return Math.ceil(Math.max(a,b))+12;
   }
   /* 묶음(여러 개 선택): Shift/Ctrl/⌘+클릭 또는 "여러 개 선택"을 켜고 누르기. 저장하지 않음 */
@@ -747,14 +747,14 @@ h2{font-size:14px;margin:22px 0 10px;display:flex;align-items:center;gap:10px;ju
       }
       html+='</div>';
       var lw=Math.max(sw0,LWc[it.id]);
-      html+='<div class="lab" style="left:'+(x+sw0/2-lw/2).toFixed(1)+'px;top:'+(floorY+10)+'px;width:'+lw.toFixed(1)+'px"><b>'+szLine(it)+' <small>'+marLine(it)+'</small></b>'+(E(it)>0?'<span>아크릴 '+fmt(AW(it))+' × '+fmt(AH(it))+' (가세'+agsOf(it)+')</span>':'')+'<span>'+desLine(it)+'</span><span>'+gsLine(it)+'</span>'+(priceLine(it)?'<span>'+priceLine(it)+'</span>':'')+(st?'<span>받침 '+(it.bt||3)+'mm</span>':'')+qcHtml(it.id,it.qty,'주문 수량')+'</div>';
+      html+='<div class="lab" style="left:'+(x+sw0/2-lw/2).toFixed(1)+'px;top:'+(floorY+10)+'px;width:'+lw.toFixed(1)+'px"><b>'+szLine(it)+'<small>'+marLine(it)+'</small></b>'+(E(it)>0?'<span>아크릴 '+fmt(AW(it))+' × '+fmt(AH(it))+' (가세'+agsOf(it)+')</span>':'')+'<span>'+desLine(it)+'</span><span>'+gsLine(it)+'</span>'+(priceLine(it)?'<span>'+priceLine(it)+'</span>':'')+(st?'<span>받침 '+(it.bt||3)+'mm</span>':'')+qcHtml(it.id,it.qty,'주문 수량')+'</div>';
       x+=sw0+g*s;
     });
       if(state.ruler){
         var ry=floorY+LABEL_PX;
         var step=s>=30?1:(s>=14?2:5);
         html+='<div class="ruler" style="left:'+x0.toFixed(1)+'px;top:'+ry+'px;width:'+(rw*s).toFixed(1)+'px;--cm:'+s.toFixed(3)+'px">';
-        for(var c=0;c<=rw;c+=step){html+='<i style="left:'+(c*s).toFixed(1)+'px">'+c+'</i>'}
+        for(var c=0;c<=rw;c+=step){html+='<i style="left:'+(c*s).toFixed(1)+'px">'+c*10+'</i>'}
         html+='</div>';
       }
     if(hasA){row.forEach(function(i){if(multi.indexOf(i.id)>=0)bpos[i.id]=pos[i.id]});html+=bundleHtml(bpos,rowStW)} /* 묶음 상자는 마지막으로 담은 그림의 줄 안에 */
@@ -780,7 +780,7 @@ h2{font-size:14px;margin:22px 0 10px;display:flex;align-items:center;gap:10px;ju
     var pct=Math.round(s/state.px*100);
     $('#info').textContent=state.fit
       ? '화면 맞춤 · 실제 크기의 약 '+pct+'% (물건끼리의 비율은 정확해요) · 실제 크기로 보려면 "실제 크기"를 누르세요'
-      : '실제 크기 · 1cm = '+state.px.toFixed(1)+'px (기기 화면에 맞게 "화면 보정"을 한 번 해 주세요)';
+      : '실제 크기 · 10mm = '+state.px.toFixed(1)+'px (기기 화면에 맞게 "화면 보정"을 한 번 해 주세요)';
   }
 
   /* editor */
@@ -799,13 +799,13 @@ h2{font-size:14px;margin:22px 0 10px;display:flex;align-items:center;gap:10px;ju
        +'<input type="text" data-f="name" value="'+esc(it.name)+'" placeholder="이름">'
        
        +'<div class="row">'
-         +'<div class="f"><small>가로 (cm)</small><input type="number" inputmode="decimal" step="0.1" min="0.1" data-f="w" value="'+fmt(it.w)+'"></div><div class="x">×</div>'
-         +'<div class="f"><small>세로 (cm)</small><input type="number" inputmode="decimal" step="0.1" min="0.1" data-f="h" value="'+fmt(it.h)+'"></div>'
+         +'<div class="f"><small>가로 (mm)</small><input type="number" inputmode="decimal" step="1" min="1" data-f="w" value="'+fmt(it.w)+'"></div><div class="x">×</div>'
+         +'<div class="f"><small>세로 (mm)</small><input type="number" inputmode="decimal" step="1" min="1" data-f="h" value="'+fmt(it.h)+'"></div>'
        +'</div>'
        +'<div class="row">'
          +'<div class="f"><small>가세 합 (mm)</small><input type="number" inputmode="numeric" step="1" min="2" data-f="gs" value="'+gsOf(it)+'"></div>'
          +'<div class="f"><small>수량 (개)</small><input type="number" inputmode="numeric" step="1" min="0" data-f="qty" value="'+it.qty+'"></div>'
-         +(it.type==='corotto'?'':'<div class="f"><small>받침 가로 (cm)</small><input type="number" inputmode="decimal" step="0.1" min="0.1" data-f="bw" value="'+fmt(it.bw)+'"></div>')
+         +(it.type==='corotto'?'':'<div class="f"><small>받침 가로 (mm)</small><input type="number" inputmode="decimal" step="1" min="1" data-f="bw" value="'+fmt(it.bw)+'"></div>')
        +'</div>'
        +(it.type==='corotto'?'':'<div class="row"><div class="f"><small>받침 두께</small><div class="seg"><button data-act="bt3" class="'+(it.bt!==5?'on':'')+'">3mm 얇은 것</button><button data-act="bt5" class="'+(it.bt===5?'on':'')+'">5mm 두꺼운 것</button></div></div></div>')
        +'<div class="tierln" data-tier>'+tierHtml(it)+'</div>'
@@ -856,7 +856,7 @@ h2{font-size:14px;margin:22px 0 10px;display:flex;align-items:center;gap:10px;ju
     document.querySelectorAll('#modeSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.m===state.mode)});
     document.querySelectorAll('#fitSeg button').forEach(function(b){b.classList.toggle('on',(b.dataset.f==='fit')===state.fit)});
     $('#chkReal').checked=state.real;$('#chkRuler').checked=state.ruler;$('#msIn').value=state.ms;$('#mcIn').value=state.mc;$('#chkInc').checked=state.mInc;
-    $('#gap').value=state.gap;$('#gapVal').textContent=fmt(state.gap)+' cm';
+    $('#gap').value=state.gap;$('#gapVal').textContent=fmt(state.gap)+' mm';
     $('#gapLbl').style.display=state.mode==='one'?'none':'flex';
     $('#navOne').style.display=state.mode==='one'?'inline':'none';
     $('#multiLbl').style.display=state.mode==='one'?'none':'flex';$('#chkMulti').checked=multiOn;
@@ -1019,7 +1019,7 @@ h2{font-size:14px;margin:22px 0 10px;display:flex;align-items:center;gap:10px;ju
   $('#chkInc').addEventListener('change',function(e){state.mInc=e.target.checked;syncTiers();renderStage();renderOrder();save()});
   $('#msIn').addEventListener('input',function(e){var v=parseFloat(e.target.value);if(!(v>=0))return;state.ms=Math.min(v,20);syncTiers();renderStage();renderOrder();save()});
   $('#mcIn').addEventListener('input',function(e){var v=parseFloat(e.target.value);if(!(v>=0))return;state.mc=Math.min(v,20);syncTiers();renderStage();renderOrder();save()});
-  $('#gap').addEventListener('input',function(e){state.gap=parseFloat(e.target.value)||0;$('#gapVal').textContent=fmt(state.gap)+' cm';renderStage();save()});
+  $('#gap').addEventListener('input',function(e){state.gap=parseFloat(e.target.value)||0;$('#gapVal').textContent=fmt(state.gap)+' mm';renderStage();save()});
   function step(d){
     var V=vis();if(!V.length)return;
     var i=V.findIndex(function(x){return x.id===state.sel});
@@ -1149,7 +1149,7 @@ h2{font-size:14px;margin:22px 0 10px;display:flex;align-items:center;gap:10px;ju
     if(f==='name'){it.name=t.value;var nm=t.closest('.card').querySelector('.cnm');if(nm)nm.textContent=it.name||'(이름 없음)';var nq=qtyFromName(it.name);if(nq&&nq!==it.qty){it.qty=nq;syncCard(it,'name')}}
     else if(f==='qty'){var q=parseInt(t.value,10);if(!(q>=0))return;it.qty=Math.min(q,99999)}
     else{
-      var v=parseFloat(t.value);if(!(v>0))return;v=Math.min(v,f==="gs"?4000:200); /* 가로·세로·받침은 cm(최대 200cm), 가세는 mm(최대 4000mm) */
+      var v=parseFloat(t.value);if(!(v>0))return;v=f==='gs'?Math.min(v,4000):Math.min(v,2000)/10; /* 입력은 모두 mm. 가로·세로·받침은 내부 값(cm)으로 바꿔 저장 */
       if(f==='w'){it.w=v;if(it.bwAuto)it.bw=v;if(it.lock&&it.nw)it.h=hFromW(it,v)}
       else if(f==='h'){it.h=v;if(it.lock&&it.nw){it.w=wFromH(it,v);if(it.bwAuto)it.bw=it.w}}
       else if(f==='bw'){it.bw=v;it.bwAuto=false}
@@ -1240,7 +1240,7 @@ h2{font-size:14px;margin:22px 0 10px;display:flex;align-items:center;gap:10px;ju
   function calDraw(){
     var p=parseFloat($('#calRange').value);
     $('#cc').style.width=(8.56*p)+'px';$('#cc').style.height=(5.4*p)+'px';
-    $('#calVal').textContent='1cm = '+p.toFixed(1)+'px';
+    $('#calVal').textContent='10mm = '+p.toFixed(1)+'px';
   }
   /* PNG에 해상도(pHYs)를 적는다 → 포토샵 등에서 실물 크기로 열림. ppm = 1m당 px */
   function pngDpi(blob,ppm){
@@ -1256,13 +1256,13 @@ h2{font-size:14px;margin:22px 0 10px;display:flex;align-items:center;gap:10px;ju
   function exportPng(done){
     var V=vis();if(!V.length){done(false);return}
     var rows=normRows(V),S=Math.max(30,Math.min(80,3600/Math.max.apply(null,rows.map(function(r){return r.reduce(function(t,i){return t+AW(i)+0.5},0)})))),F=$('body')?getComputedStyle(document.body).fontFamily:'sans-serif';
-    var PADX=48,PADY=40,LG=14,L1=24,L2=21,LH=L1+L2*4+46,MINGAP=24;
+    var PADX=48,PADY=40,LG=14,L1=24,L2=21,LH=L1+L2*5+53,MINGAP=24;
     var c=document.createElement('canvas').getContext('2d');
     function tx(it){return [desLine(it),gsLine(it),priceLine(it)].filter(Boolean)}
-    var FB='600 '+L1+'px '+F,FN=L2+'px '+F;
+    var FB='600 '+L1+'px '+F,FN=L2+'px '+F,FM='700 '+FN;
     function qtLine(it){return '주문 수량 '+it.qty+'개'}
     function wd(f,t){c.font=f;return c.measureText(t).width}
-    function slotW(it){return Math.max.apply(null,[AW(it)*S,wd(FB,szLine(it)+' ')+wd(FN,marLine(it))+16,wd(FB,qtLine(it))+16].concat(tx(it).map(function(t){return wd(FN,t)+16})))}
+    function slotW(it){return Math.max.apply(null,[AW(it)*S,wd(FB,szLine(it))+16,wd(FM,marLine(it))+16,wd(FB,qtLine(it))+16].concat(tx(it).map(function(t){return wd(FN,t)+16})))}
     var gap=Math.max(MINGAP,state.gap*S);
     var lay=rows.map(function(r){
       var ws=r.map(slotW),w=ws.reduce(function(a,b){return a+b},0)+gap*(r.length-1);
@@ -1292,11 +1292,10 @@ h2{font-size:14px;margin:22px 0 10px;display:flex;align-items:center;gap:10px;ju
         if(bh){var bw=Math.max(iw,it.bwAuto?iw:(it.bw||0)*S);o.fillStyle='rgba(255,255,255,.85)';o.fillRect(cx-bw/2,fy-bh,bw,bh)}
         o.restore();
         var t=tx(it);
-        var a1=wd(FB,szLine(it)+' '),a2=wd(FN,marLine(it)),lx=cx-(a1+a2)/2,ty=fy+LG;
-        o.textAlign='left';
-        o.fillStyle='#1a1a1a';o.font=FB;o.fillText(szLine(it),lx,ty);
-        o.fillStyle='#3d424e';o.font=FN;o.fillText(marLine(it),lx+a1,ty+2);
-        o.textAlign='center';ty+=L1+8;
+        var ty=fy+LG;
+        o.fillStyle='#1a1a1a';o.font=FB;o.fillText(szLine(it),cx,ty);ty+=L1+7;
+        o.font=FM;o.fillText(marLine(it),cx,ty);ty+=L2+7;
+        o.fillStyle='#3d424e';o.font=FN;
         t.forEach(function(q){o.fillText(q,cx,ty);ty+=L2+7});
         o.fillStyle='#1a1a1a';o.font=FB;o.fillText(qtLine(it),cx,ty+4);
         x+=l.ws[k]+gap;
